@@ -45,14 +45,37 @@ jobs:
           sed -i "s/1.12.2-14.23.5.2860/1.12.2-14.23.5.2847/g" build.gradle
           grep -q "1.12.2-14.23.5.2847" build.gradle
 
+      - name: Prefer Maven Central for Minecraft dependency mirrors
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/00-maven-central-first.gradle" <<'EOF'
+          allprojects {
+              repositories {
+                  maven { url 'https://repo.maven.apache.org/maven2/' }
+                  mavenCentral()
+              }
+          }
+          EOF
+
       - name: Build Forge mod
         working-directory: RealisticGClassMod
-        run: gradle --no-daemon clean build
+        env:
+          GRADLE_OPTS: "-Dorg.gradle.internal.http.connectionTimeout=30000 -Dorg.gradle.internal.http.socketTimeout=60000"
+        run: gradle --no-daemon clean build --stacktrace
+
+      - name: Verify JAR output
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s RealisticGClassMod/build/libs/RealisticGClass-1.12.2-1.0.0.jar
+          jar tf RealisticGClassMod/build/libs/RealisticGClass-1.12.2-1.0.0.jar | grep -q 'mcmod.info'
 
       - name: Upload mod JAR
         uses: actions/upload-artifact@v4
         with:
           name: RealisticGClass-Forge-1.12.2
-          path: RealisticGClassMod/build/libs/RealisticGClass-1.12.2-*.jar
+          path: RealisticGClassMod/build/libs/RealisticGClass-1.12.2-1.0.0.jar
           if-no-files-found: error
           compression-level: 0
