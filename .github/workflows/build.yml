@@ -37,6 +37,14 @@ jobs:
         with:
           gradle-version: '4.10.3'
 
+      - name: Pin ForgeGradle 2.x compatible Forge
+        working-directory: RealisticGClassMod
+        run: |
+          set -euo pipefail
+          grep -q "1.12.2-14.23.5.2860" build.gradle
+          sed -i "s/1.12.2-14.23.5.2860/1.12.2-14.23.5.2847/g" build.gradle
+          grep -q "1.12.2-14.23.5.2847" build.gradle
+
       - name: Build Forge mod
         working-directory: RealisticGClassMod
         run: gradle --no-daemon clean build
