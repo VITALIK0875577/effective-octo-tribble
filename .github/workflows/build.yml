@@ -3,8 +3,7 @@ name: Forge 1.12.2 build
 on:
   push:
     paths:
-      - '.github/workflows/build.yml'
-      - '.build-payload/fix-*.b64'
+      - '.build-payload/fix-14.b64'
   workflow_dispatch:
 
 jobs:
