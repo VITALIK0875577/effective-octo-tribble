@@ -1,14 +1,20 @@
 # Realistic G-Class SUV — Forge 1.12.2
 
-GitHub Actions project for a standalone Minecraft Forge 1.12.2 vehicle mod.
+This repository contains the GitHub Actions build workflow for the standalone Forge 1.12.2 vehicle project.
 
-The complete editable Gradle project and resources are stored in `RealisticGClassMod-source.zip`. The workflow extracts that project, builds it with Java 8 and Gradle 4.10.3, and uploads the resulting mod JAR as an Actions artifact.
+## Add the source archive
 
-## Build
+Download `RealisticGClassMod-source.zip` from the ChatGPT conversation and upload it to the **root** of this repository, keeping that exact filename. Use **Add file → Upload files → Commit changes**. The workflow will then automatically:
 
-1. Open the **Actions** tab.
-2. Select **Forge 1.12.2 build** and run it, or push a commit to trigger it automatically.
-3. Open a successful run and download the **RealisticGClass-Forge-1.12.2** artifact.
-4. Extract the artifact ZIP and put the `.jar` in the Minecraft 1.12.2 `mods` folder.
+1. Verify and extract the source archive.
+2. Install Java 8 and Gradle 4.10.3.
+3. Run `gradle clean build` for Forge 1.12.2.
+4. Publish the resulting JAR as the `RealisticGClass-Forge-1.12.2` Actions artifact.
 
-The code has not been compiled or run in Minecraft locally. Treat the first Actions result and a test launch in Forge as the build verification.
+## Download the mod
+
+After a successful run, open **Actions → Forge 1.12.2 build → latest successful run → Artifacts**, download `RealisticGClass-Forge-1.12.2`, extract it, and put the `.jar` in the Minecraft 1.12.2 `mods` folder.
+
+## Verification status
+
+The project archive was generated and its ZIP structure was checked locally. A GitHub Actions run could not complete its archive-verification step because the source file transfer into the repository was incomplete. No successful compile or in-game test is being claimed until a successful Actions run and a Forge test launch are completed.
