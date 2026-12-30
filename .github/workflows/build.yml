@@ -24,7 +24,7 @@ jobs:
       - name: Verify and extract project
         run: |
           unzip -t RealisticGClassMod-source.zip
-          unzip -q RealisticGClassMod-source.zip -d .
+          unzip -o -q RealisticGClassMod-source.zip -d .
 
       - name: Set up Java 8
         uses: actions/setup-java@v4
